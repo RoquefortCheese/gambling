@@ -20,6 +20,7 @@ func create(tilein: Vector2) -> void:
 	tile = tilein
 	displace()
 	materialize()
+	hydrate()
 
 func displace() -> void:
 	position += Util.posheight(tile)
@@ -52,3 +53,9 @@ func materialize() -> void:
 		meshinst.mesh = st.commit()
 		if meshinst.mesh.get_surface_count():
 			meshinst.create_trimesh_collision()
+
+func hydrate() -> void:
+	$Water.mesh.size = Vector2.ONE * World.chunksize
+	$Water.position += Util.posheight(Vector2.ONE * World.chunksize * 0.5)
+	$Water.mesh.subdivide_width = World.chunksize - 2
+	$Water.mesh.subdivide_depth = World.chunksize - 2

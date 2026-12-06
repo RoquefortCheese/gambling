@@ -5,7 +5,7 @@ const vec2 px = vec2(16, 8);
 const vec3 blue = vec3(0, 0, 0.5);
 const vec3 gold = vec3(1, 0.75, 0);
 
-float random (vec2 point) {
+float random(vec2 point) {
 	return fract(sin(dot(point, vec2(12.9898,78.233))) * 43758.5453123);
 }
 
