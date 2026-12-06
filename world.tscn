@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://8wjqt33jivwd"]
+
+[ext_resource type="Script" uid="uid://hiqrvcwp5xuf" path="res://world.gd" id="1_f3sb7"]
+[ext_resource type="Shader" uid="uid://dyrssggi3rjhv" path="res://sky.gdshader" id="2_fj7yv"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fj7yv"]
+fractal_octaves = 4
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dwbse"]
+frequency = 0.0001
+fractal_type = 0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tlwt5"]
+frequency = 0.0001
+fractal_type = 0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aqk2v"]
+fractal_octaves = 4
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_036b0"]
+frequency = 0.001
+fractal_type = 0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pkg7o"]
+frequency = 0.0001
+fractal_type = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_amn8n"]
+shader = ExtResource("2_fj7yv")
+shader_parameter/sundir = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="Sky" id="Sky_l1sgl"]
+sky_material = SubResource("ShaderMaterial_amn8n")
+
+[sub_resource type="Environment" id="Environment_tlwt5"]
+background_mode = 2
+sky = SubResource("Sky_l1sgl")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fj7yv"]
+material = SubResource("StandardMaterial3D_aqk2v")
+size = Vector2(1000, 1000)
+
+[node name="World" type="Node" unique_id=1108780040]
+script = ExtResource("1_f3sb7")
+noise = Dictionary[int, FastNoiseLite]({
+0: SubResource("FastNoiseLite_fj7yv"),
+1: SubResource("FastNoiseLite_dwbse"),
+2: SubResource("FastNoiseLite_tlwt5"),
+3: SubResource("FastNoiseLite_aqk2v"),
+4: SubResource("FastNoiseLite_036b0"),
+5: SubResource("FastNoiseLite_pkg7o")
+})
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1467154312]
+environment = SubResource("Environment_tlwt5")
+
+[node name="Suns" type="Node3D" parent="." unique_id=1297905878]
+
+[node name="SunOne" type="DirectionalLight3D" parent="Suns" unique_id=174293754]
+transform = Transform3D(0.8660254, -0.25, 0.4330127, 0, 0.8660254, 0.5, -0.5, -0.4330127, 0.75, 0, 0, 0)
+light_energy = 0.4
+sky_mode = 1
+
+[node name="SunTwo" type="DirectionalLight3D" parent="Suns" unique_id=1099336243]
+transform = Transform3D(-0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, 0.49999997, -0.49999997, 0, 0, 0)
+light_energy = 0.4
+sky_mode = 1
+
+[node name="Chunks" type="Node3D" parent="." unique_id=1542349319]
+
+[node name="WaterPlaceholder" type="MeshInstance3D" parent="." unique_id=996117335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("PlaneMesh_fj7yv")

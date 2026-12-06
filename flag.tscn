@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bvumiybchns21"]
+
+[ext_resource type="Shader" uid="uid://dir6fruqyei2q" path="res://flag.gdshader" id="1_l1sgl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l1sgl"]
+render_priority = 0
+shader = ExtResource("1_l1sgl")
+
+[sub_resource type="QuadMesh" id="QuadMesh_amn8n"]
+material = SubResource("ShaderMaterial_l1sgl")
+size = Vector2(2, 1)
+subdivide_width = 6
+
+[node name="Flag" type="Node3D" unique_id=445522639]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=418490188]
+mesh = SubResource("QuadMesh_amn8n")
