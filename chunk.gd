@@ -43,7 +43,7 @@ func materialize() -> void:
 						if nvox == World.Vox.AIR:
 							var st := surfacetools[voxtype]
 							var fbasis := bases[cardinal]
-							var forigin := point - position + Vector3.ONE * 0.5 + cardinal * 0.5
+							var forigin := Vector3(x, y, z) + Vector3.ONE * 0.5 + cardinal * 0.5
 							st.append_from(face, 0, Transform3D(fbasis, forigin))
 	for voxtype in surfacetools:
 		var st := surfacetools[voxtype]

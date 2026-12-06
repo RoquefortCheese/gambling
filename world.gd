@@ -2,6 +2,7 @@ extends Node
 class_name World
 
 var chunkscene := load("res://chunk.tscn")
+var playerscene := load("res://player.tscn")
 
 enum Vox {AIR, STONE}
 
@@ -9,15 +10,27 @@ enum NoiseType {HEIGHT, REGHEIGHT, HEIGHTPOW, CAVES, CAVEDISP, CAVEPOW}
 @export var noise: Dictionary[NoiseType, FastNoiseLite]
 
 const chunksize := 8
+const loadradius := 80
 const minheight := -20
 const maxheight := 40
 
 var chunks: Dictionary[Vector2, Chunk]
 var voxels: Dictionary[Vector3, Vox]
 
+func create() -> void:
+	setupnoise()
+	welcome()
+
+func _process(delta: float) -> void:
+	loadarea()
+
 func getvox(point: Vector3) -> Vox:
 	if point in voxels:
 		return voxels[point]
+	if point.y < minheight:
+		return Vox.STONE
+	if point.y >= maxheight:
+		return Vox.AIR
 	var flatpoint := Util.flatten(point)
 	var efheight := point.y / (maxheight - minheight)
 	efheight += noise[NoiseType.REGHEIGHT].get_noise_2dv(flatpoint) * 0.3
@@ -29,7 +42,6 @@ func getvox(point: Vector3) -> Vox:
 	var output := Vox.STONE if finalqual >= 0 else Vox.AIR
 	voxels[point] = output
 	return output
-	
 
 func loadchunk(tile: Vector2) -> bool:
 	if tile in chunks:
@@ -40,13 +52,45 @@ func loadchunk(tile: Vector2) -> bool:
 	chunk.create(tile)
 	return true
 
-func create() -> void:
-	setupnoise()
-	for x in 20:
-		for y in 20:
-			loadchunk(Vector2(x, y) * chunksize)
-
-func setupnoise():
+func setupnoise() -> void:
 	for noiseobj in noise.values():
 		noiseobj.seed = randi()
-		noiseobj.offset = Util.randv3(1000)
+		noiseobj.offset = Util.randv3(true, 1024)
+
+func welcome() -> void:
+	Global.player = playerscene.instantiate()
+	add_child(Global.player)
+	teleport()
+
+func teleport() -> void:
+	while true:
+		var point = floor(Util.posheight(Util.randv2(true, 1024), maxheight))
+		while getvox(point) == Vox.AIR:
+			point.y -= 1
+		if point.y >= 0:
+			Global.player.position = point + Util.posheight(Vector2.ONE * 0.5, 1)
+			return
+
+func loadarea():
+	var playerchunk: Vector2 = floor(Util.flatten(Global.player.position) / chunksize) * chunksize
+	var timespent := 0.
+	var loaded := 0
+	while true:
+		var starttime := Time.get_ticks_msec()
+		var candidates: Array[Vector2]
+		for radius in loadradius / chunksize + 1:
+			for x in range(-radius, radius + 1):
+				for z in range(-radius, radius + 1):
+					var tile := Vector2(x, z) * chunksize + playerchunk
+					if tile not in chunks:
+						candidates.append(tile)
+			if candidates:
+				break
+		if not candidates:
+			return
+		var tile: Vector2 = candidates.pick_random()
+		loadchunk(tile)
+		timespent += Time.get_ticks_msec() - starttime
+		loaded += 1
+		if timespent + (timespent / loaded) > 14:
+			return
