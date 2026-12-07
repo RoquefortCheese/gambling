@@ -31,6 +31,7 @@ func create() -> void:
 	welcome()
 
 func _process(delta: float) -> void:
+	unloadarea()
 	loadarea()
 
 func getvox(point: Vector3) -> Vox:
@@ -54,6 +55,10 @@ func getvox(point: Vector3) -> Vox:
 	voxels[point] = output
 	return output
 
+func unloadchunk(tile: Vector2) -> void:
+	$Chunks.remove_child(chunks[tile])
+	chunks.erase(tile)
+
 func loadchunk(tile: Vector2) -> bool:
 	if tile in chunks:
 		return false
@@ -75,12 +80,19 @@ func welcome() -> void:
 
 func teleport() -> void:
 	while true:
-		var point = floor(Util.posheight(Util.randv2(true, 1024), maxheight))
+		var point = floor(Util.posheight(Util.randv2(true, 8192), maxheight))
 		while getvox(point) == Vox.AIR:
 			point.y -= 1
-		if true or point.y >= 0:
+		if point.y >= 0:
 			Global.player.position = point + Util.posheight(Vector2.ONE * 0.5, 1)
 			return
+
+func unloadarea() -> void:
+	var playerchunk: Vector2 = floor(Util.flatten(Global.player.position) / chunksize) * chunksize
+	for tile in chunks:
+		var dist: float = max(abs(playerchunk.x - tile.x), abs(playerchunk.y - tile.y))
+		if dist > loadradius:
+			unloadchunk(tile)
 
 func loadarea():
 	var playerchunk: Vector2 = floor(Util.flatten(Global.player.position) / chunksize) * chunksize
@@ -103,7 +115,7 @@ func loadarea():
 		loadchunk(tile)
 		timespent += Time.get_ticks_msec() - starttime
 		loaded += 1
-		if timespent + (timespent / loaded) > 15:
+		if timespent + (timespent / loaded) > 14:
 			print(loaded)
 			return
 
