@@ -27,4 +27,5 @@ materials = Dictionary[int, Material]({
 [node name="Terrain" type="Node3D" parent="." unique_id=1930975560]
 
 [node name="Water" type="MeshInstance3D" parent="." unique_id=349839819]
+extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_fj7yv")

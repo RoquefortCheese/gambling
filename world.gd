@@ -33,6 +33,8 @@ func create() -> void:
 func _process(delta: float) -> void:
 	unloadarea()
 	loadarea()
+	if Engine.get_frames_drawn() % 60 == 0:
+		print(biome(floor(Global.player.position)))
 
 func getvox(point: Vector3) -> Vox:
 	if point in voxels:
@@ -44,16 +46,33 @@ func getvox(point: Vector3) -> Vox:
 	var flatpoint := Util.flatten(point)
 	var efheight := point.y / (maxheight - minheight)
 	## efheight = signpow(efheight, 0.5)
-	efheight += noise[NoiseType.REGHEIGHT].get_noise_2dv(flatpoint) * 0.4
-	efheight *= 2 ** noise[NoiseType.HEIGHTPOW].get_noise_2dv(flatpoint)
+	efheight -= noise[NoiseType.REGHEIGHT].get_noise_2dv(flatpoint) * 0.8
+	efheight *= 2 ** (noise[NoiseType.HEIGHTPOW].get_noise_2dv(flatpoint) * -2)
 	var heightqual := efheight - noise[NoiseType.HEIGHT].get_noise_2dv(flatpoint)
 	var cavequal := noise[NoiseType.CAVES].get_noise_3dv(point) * 0.5
 	cavequal += noise[NoiseType.CAVEDISP].get_noise_3dv(point) * 0.5
-	var finalqual := heightqual + cavequal * 2 ** noise[NoiseType.CAVEPOW].get_noise_3dv(point)
+	var finalqual := heightqual + cavequal * 2 ** (noise[NoiseType.CAVEPOW].get_noise_3dv(point) + 0.5)
 	finalqual -= (point.y - maxheight) ** -1 + (point.y - minheight) ** -1
 	var output := Vox.STONE if finalqual <= 0 else Vox.AIR
 	voxels[point] = output
 	return output
+
+func biome(point: Vector3) -> String:
+	var flatpoint := Util.flatten(point)
+	var regheight := noise[NoiseType.REGHEIGHT].get_noise_2dv(flatpoint)
+	if regheight <= -0.5:
+		return "ocean"
+	if regheight >= 0.5:
+		return "highlands"
+	var cavepow := noise[NoiseType.CAVEPOW].get_noise_3dv(point)
+	if cavepow >= 0.5:
+		return "farlands"
+	var heightpow := noise[NoiseType.HEIGHTPOW].get_noise_2dv(flatpoint)
+	if heightpow >= 0.5:
+		return "mountains"
+	if heightpow <= -0.5:
+		return "fields"
+	return "standard"
 
 func unloadchunk(tile: Vector2) -> void:
 	$Chunks.remove_child(chunks[tile])
@@ -116,7 +135,6 @@ func loadarea():
 		timespent += Time.get_ticks_msec() - starttime
 		loaded += 1
 		if timespent + (timespent / loaded) > 14:
-			print(loaded)
 			return
 
 func _input(event: InputEvent) -> void:
