@@ -9,9 +9,9 @@ enum Vox {AIR, STONE}
 enum NoiseType {HEIGHT, REGHEIGHT, HEIGHTPOW, CAVES, CAVEDISP, CAVEPOW}
 @export var noise: Dictionary[NoiseType, FastNoiseLite]
 
-const chunksize := 8
+const chunksize := 4
 const loadradius := 80
-const minheight := -40
+const minheight := -20
 const maxheight := 60
 
 var chunks: Dictionary[Vector2, Chunk]
@@ -103,7 +103,8 @@ func loadarea():
 		loadchunk(tile)
 		timespent += Time.get_ticks_msec() - starttime
 		loaded += 1
-		if timespent + (timespent / loaded) > 12:
+		if timespent + (timespent / loaded) > 15:
+			print(loaded)
 			return
 
 func _input(event: InputEvent) -> void:

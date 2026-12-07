@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cc3cy7dc203wk"]
 
 [ext_resource type="Script" uid="uid://bw2g8vrkkqgc0" path="res://chunk.gd" id="1_kdh3y"]
-[ext_resource type="Shader" uid="uid://c48w8khlmnjxo" path="res://chunk.gdshader" id="2_eat54"]
+[ext_resource type="Shader" uid="uid://c48w8khlmnjxo" path="res://water.gdshader" id="2_eat54"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_kdh3y"]
-size = Vector2(1.001, 1.001)
+size = Vector2(1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kdh3y"]
-albedo_color = Color(0, 0, 0, 1)
+albedo_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eat54"]
 render_priority = 0
