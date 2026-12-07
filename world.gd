@@ -11,11 +11,20 @@ enum NoiseType {HEIGHT, REGHEIGHT, HEIGHTPOW, CAVES, CAVEDISP, CAVEPOW}
 
 const chunksize := 8
 const loadradius := 80
-const minheight := -20
-const maxheight := 40
+const minheight := -40
+const maxheight := 60
 
 var chunks: Dictionary[Vector2, Chunk]
 var voxels: Dictionary[Vector3, Vox]
+
+static func signpow(val: float, pow: float) -> float:
+	return abs(val) ** pow * sign(val)
+
+static func nm(val: float, minbound: float, maxbound: float) -> float:
+	return remap(val, -1, 1, minbound, maxbound)
+
+static func enm(val: float, minbound: float, maxbound: float) -> float:
+	return 2 ** remap(val, -1, 1, minbound, maxbound)
 
 func create() -> void:
 	setupnoise()
@@ -33,13 +42,15 @@ func getvox(point: Vector3) -> Vox:
 		return Vox.AIR
 	var flatpoint := Util.flatten(point)
 	var efheight := point.y / (maxheight - minheight)
-	efheight += noise[NoiseType.REGHEIGHT].get_noise_2dv(flatpoint) * 0.3
+	## efheight = signpow(efheight, 0.5)
+	efheight += noise[NoiseType.REGHEIGHT].get_noise_2dv(flatpoint) * 0.4
 	efheight *= 2 ** noise[NoiseType.HEIGHTPOW].get_noise_2dv(flatpoint)
-	var heightqual := noise[NoiseType.HEIGHT].get_noise_2dv(flatpoint) ** 3 - efheight
+	var heightqual := efheight - noise[NoiseType.HEIGHT].get_noise_2dv(flatpoint)
 	var cavequal := noise[NoiseType.CAVES].get_noise_3dv(point) * 0.5
 	cavequal += noise[NoiseType.CAVEDISP].get_noise_3dv(point) * 0.5
 	var finalqual := heightqual + cavequal * 2 ** noise[NoiseType.CAVEPOW].get_noise_3dv(point)
-	var output := Vox.STONE if finalqual >= 0 else Vox.AIR
+	finalqual -= (point.y - maxheight) ** -1 + (point.y - minheight) ** -1
+	var output := Vox.STONE if finalqual <= 0 else Vox.AIR
 	voxels[point] = output
 	return output
 
@@ -67,7 +78,7 @@ func teleport() -> void:
 		var point = floor(Util.posheight(Util.randv2(true, 1024), maxheight))
 		while getvox(point) == Vox.AIR:
 			point.y -= 1
-		if point.y >= 0:
+		if true or point.y >= 0:
 			Global.player.position = point + Util.posheight(Vector2.ONE * 0.5, 1)
 			return
 
@@ -92,5 +103,9 @@ func loadarea():
 		loadchunk(tile)
 		timespent += Time.get_ticks_msec() - starttime
 		loaded += 1
-		if timespent + (timespent / loaded) > 14:
+		if timespent + (timespent / loaded) > 12:
 			return
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("teleport"):
+		teleport()

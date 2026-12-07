@@ -7,22 +7,23 @@
 fractal_octaves = 4
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dwbse"]
-frequency = 0.0001
+frequency = 0.001
 fractal_type = 0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_tlwt5"]
-frequency = 0.0001
+frequency = 0.001
 fractal_type = 0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_aqk2v"]
-fractal_octaves = 4
+frequency = 0.02
+fractal_octaves = 3
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_036b0"]
 frequency = 0.001
 fractal_type = 0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_pkg7o"]
-frequency = 0.0001
+frequency = 0.001
 fractal_type = 0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_amn8n"]
