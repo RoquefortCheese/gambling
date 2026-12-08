@@ -10,6 +10,7 @@ size = Vector2(1, 1)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a0kup"]
 render_priority = 0
 shader = ExtResource("2_a0kup")
+shader_parameter/brightness = 0.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eat54"]
 render_priority = 0
