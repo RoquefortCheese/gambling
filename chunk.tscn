@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://cc3cy7dc203wk"]
 
 [ext_resource type="Script" uid="uid://bw2g8vrkkqgc0" path="res://chunk.gd" id="1_kdh3y"]
-[ext_resource type="Shader" uid="uid://c48w8khlmnjxo" path="res://water.gdshader" id="2_eat54"]
+[ext_resource type="Shader" uid="uid://d3fkhb246rvyi" path="res://stone.gdshader" id="2_a0kup"]
+[ext_resource type="Shader" uid="uid://c48w8khlmnjxo" path="res://water.gdshader" id="3_a0kup"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_kdh3y"]
 size = Vector2(1, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kdh3y"]
-albedo_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0kup"]
+render_priority = 0
+shader = ExtResource("2_a0kup")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eat54"]
 render_priority = 0
-shader = ExtResource("2_eat54")
+shader = ExtResource("3_a0kup")
 
 [sub_resource type="QuadMesh" id="QuadMesh_fj7yv"]
 material = SubResource("ShaderMaterial_eat54")
@@ -21,7 +23,7 @@ orientation = 1
 script = ExtResource("1_kdh3y")
 face = SubResource("PlaneMesh_kdh3y")
 materials = Dictionary[int, Material]({
-1: SubResource("StandardMaterial3D_kdh3y")
+1: SubResource("ShaderMaterial_a0kup")
 })
 
 [node name="Terrain" type="Node3D" parent="." unique_id=1930975560]

@@ -54,6 +54,108 @@ func materialize() -> void:
 		if meshinst.mesh.get_surface_count():
 			meshinst.create_trimesh_collision()
 
+#func materialize() -> void:  # experimental
+#	const step := 0.125
+#	var st := SurfaceTool.new()
+#	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+#	st.set_smooth_group(-1)
+#	var cubesdone := 0
+#	for x in World.chunksize:
+#		for z in World.chunksize:
+#			var disp := tile + Vector2(x, z)
+#			var y := float(World.maxheight)
+#			while y >= World.minheight:
+#				var starts: Dictionary[Vector2, float]
+#				var ends: Dictionary[Vector2, float]
+#				var failure := false
+#				while true:
+#					#print(y)
+#					for dx in 2:
+#						for dz in 2:
+#							var corner := Vector2(dx, dz)
+#							var point := Util.posheight(corner + disp, y)
+#							if corner not in ends and corner in starts and (Global.world.getvox(point) == World.Vox.AIR or y == World.minheight - 1):
+#								ends[corner] = y
+#							if corner not in starts and Global.world.getvox(point) == World.Vox.STONE:
+#								starts[corner] = y
+#					#print("starts: ", starts.size())
+#					#print("ends: ", ends.size())
+#					if ends.size() != 0 and starts.size() != 4 or y < World.minheight - 1:
+#						failure = true
+#						break
+#					if ends.size() == 4:
+#						break
+#					y -= step
+#				if failure:
+#					continue
+#				if failure:
+#					print("lkasfjhaksla")
+#				for side in [starts, ends]:
+#					for dx in 2:
+#						for dz in 2:
+#							var corner := Vector2(dx, dz)
+#							st.add_vertex(Util.posheight(corner + disp - tile, side[corner]))
+#				
+#				var fi := cubesdone * 8
+#				
+#				st.add_index(fi + 0)
+#				st.add_index(fi + 2)
+#				st.add_index(fi + 1)
+#				
+#				st.add_index(fi + 1)
+#				st.add_index(fi + 2)
+#				st.add_index(fi + 3)
+#				
+#				st.add_index(fi + 4)
+#				st.add_index(fi + 5)
+#				st.add_index(fi + 6)
+#				
+#				st.add_index(fi + 5)
+#				st.add_index(fi + 7)
+#				st.add_index(fi + 6)
+#				
+#				st.add_index(fi + 5)
+#				st.add_index(fi + 0)
+#				st.add_index(fi + 1)
+#				
+#				st.add_index(fi + 5)
+#				st.add_index(fi + 4)
+#				st.add_index(fi + 0)
+#				
+#				st.add_index(fi + 7)
+#				st.add_index(fi + 3)
+#				st.add_index(fi + 2)
+#				
+#				st.add_index(fi + 7)
+#				st.add_index(fi + 2)
+#				st.add_index(fi + 6)
+#				
+#				st.add_index(fi + 7)
+#				st.add_index(fi + 5)
+#				st.add_index(fi + 1)
+#				
+#				st.add_index(fi + 7)
+#				st.add_index(fi + 1)
+#				st.add_index(fi + 3)
+#				
+#				st.add_index(fi + 6)
+#				st.add_index(fi + 2)
+#				st.add_index(fi + 0)
+#				
+#				st.add_index(fi + 6)
+#				st.add_index(fi + 0)
+#				st.add_index(fi + 4)
+#				
+#				cubesdone += 1
+#
+#	st.set_material(materials[World.Vox.STONE])
+#	st.generate_normals()
+#	var meshinst := MeshInstance3D.new()
+#	$Terrain.add_child(meshinst)
+#	meshinst.mesh = st.commit()
+#	if meshinst.mesh.get_surface_count():
+#		meshinst.create_trimesh_collision()
+
 func hydrate() -> void:
 	$Water.mesh.size = Vector2.ONE * World.chunksize
 	$Water.position += Util.posheight(Vector2.ONE * World.chunksize * 0.5)
