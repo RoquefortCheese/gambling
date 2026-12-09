@@ -6,7 +6,7 @@ var playerscene := load("res://player.tscn")
 
 enum Vox {AIR, STONE}
 
-enum NoiseType {HEIGHT, REGHEIGHT, HEIGHTPOW, CAVES, CAVEDISP, CAVEPOW}
+enum NoiseType {HEIGHT, REGHEIGHT, HEIGHTPOW, CAVES, CAVEDISP, CAVEPOW, CLIMATE, PH}
 @export var noise: Dictionary[NoiseType, FastNoiseLite]
 
 const chunksize := 4

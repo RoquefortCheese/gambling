@@ -7,22 +7,26 @@
 [sub_resource type="PlaneMesh" id="PlaneMesh_kdh3y"]
 size = Vector2(1, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0kup"]
-render_priority = 0
-shader = ExtResource("2_a0kup")
-shader_parameter/brightness = 0.5
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eat54"]
 render_priority = 0
 shader = ExtResource("3_a0kup")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0kup"]
+render_priority = 0
+shader = ExtResource("2_a0kup")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7yqgf"]
+render_priority = 0
+shader = ExtResource("3_a0kup")
+
 [sub_resource type="QuadMesh" id="QuadMesh_fj7yv"]
-material = SubResource("ShaderMaterial_eat54")
+material = SubResource("ShaderMaterial_7yqgf")
 orientation = 1
 
 [node name="Chunk" type="Node3D" unique_id=1869810758]
 script = ExtResource("1_kdh3y")
 face = SubResource("PlaneMesh_kdh3y")
+watermat = SubResource("ShaderMaterial_eat54")
 materials = Dictionary[int, Material]({
 1: SubResource("ShaderMaterial_a0kup")
 })
@@ -32,3 +36,7 @@ materials = Dictionary[int, Material]({
 [node name="Water" type="MeshInstance3D" parent="." unique_id=349839819]
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_fj7yv")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1902872803]
+offset_right = 40.0
+offset_bottom = 40.0

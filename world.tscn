@@ -26,6 +26,14 @@ fractal_type = 0
 frequency = 0.001
 fractal_type = 0
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ioo17"]
+frequency = 0.001
+fractal_type = 0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wse8f"]
+frequency = 0.001
+fractal_type = 0
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_gbfbk"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tlwt5"]
@@ -54,7 +62,9 @@ noise = Dictionary[int, FastNoiseLite]({
 2: SubResource("FastNoiseLite_tlwt5"),
 3: SubResource("FastNoiseLite_aqk2v"),
 4: SubResource("FastNoiseLite_036b0"),
-5: SubResource("FastNoiseLite_pkg7o")
+5: SubResource("FastNoiseLite_pkg7o"),
+6: SubResource("FastNoiseLite_ioo17"),
+7: SubResource("FastNoiseLite_wse8f")
 })
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1467154312]

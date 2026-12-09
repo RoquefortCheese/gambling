@@ -11,7 +11,7 @@ const bases: Dictionary[Vector3, Basis] = {
 	Vector3.BACK: Basis(Vector3.RIGHT, Vector3.BACK, Vector3.DOWN)
 }
 @export var face: PlaneMesh
-
+@export var watermat: Material
 @export var materials: Dictionary[World.Vox, Material]
 
 var tile: Vector2

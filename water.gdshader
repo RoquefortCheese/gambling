@@ -10,6 +10,9 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = vec3(0, 0.75, 1);
+	vec3 point = (INV_VIEW_MATRIX * vec4(VERTEX, 1.)).xyz;
+	point /= 100.;
+	float ph = ((sin(point.x) + sin(point.y)) * 0.5 + 1.) * 0.5;
+	ALBEDO = vec3(0, ph, 1);
 	ALPHA = 0.5;
 }
