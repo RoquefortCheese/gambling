@@ -31,7 +31,6 @@ func create() -> void:
 	welcome()
 
 func _process(delta: float) -> void:
-	unloadarea()
 	loadarea()
 	if Engine.get_frames_drawn() % 60 == 0:
 		print(biome(floor(Global.player.position)))
@@ -106,19 +105,16 @@ func teleport() -> void:
 			Global.player.position = point + Util.posheight(Vector2.ONE * 0.5, 1)
 			return
 
-func unloadarea() -> void:
+func loadarea():
+	var starttime := Time.get_ticks_msec()
 	var playerchunk: Vector2 = floor(Util.flatten(Global.player.position) / chunksize) * chunksize
+	var loaded := 0
+	var unloadable: Array[Vector2]
 	for tile in chunks:
 		var dist: float = max(abs(playerchunk.x - tile.x), abs(playerchunk.y - tile.y))
 		if dist > loadradius:
-			unloadchunk(tile)
-
-func loadarea():
-	var playerchunk: Vector2 = floor(Util.flatten(Global.player.position) / chunksize) * chunksize
-	var timespent := 0.
-	var loaded := 0
+			unloadable.append(tile)
 	while true:
-		var starttime := Time.get_ticks_msec()
 		var candidates: Array[Vector2]
 		for radius in loadradius / chunksize + 1:
 			for x in range(-radius, radius + 1):
@@ -132,9 +128,14 @@ func loadarea():
 			return
 		var tile: Vector2 = candidates.pick_random()
 		loadchunk(tile)
-		timespent += Time.get_ticks_msec() - starttime
+		if unloadable:
+			var unloading: Vector2 = unloadable.pick_random()
+			unloadchunk(unloading)
+			unloadable.erase(unloading)
+		var timespent := Time.get_ticks_msec() - starttime
 		loaded += 1
-		if timespent + (timespent / loaded) > 14:
+		if timespent + (timespent / loaded) > 8:
+			#print(timespent + (timespent / loaded))
 			return
 
 func _input(event: InputEvent) -> void:

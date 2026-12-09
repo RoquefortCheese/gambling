@@ -8,8 +8,8 @@ const gravity := 20.
 
 var pan: Vector2
 
-func underwater():
-	return $Camera3D.global_position.y <= -0.5
+func underwater(cam: bool = false):
+	return ($Camera3D.global_position if cam else position).y <= -0.5
 
 func create():
 	spincam()
@@ -41,7 +41,8 @@ func pancam(delta: float) -> void:
 	$Camera3D.rotation = Vector3(curspin.x, curspin.y, 0)
 
 func updatehud() -> void:
-	$HUD.material.set_shader_parameter("underwater", underwater())
+	$HUD.material.set_shader_parameter("underwater", underwater(true))
+	$HUD.material.set_shader_parameter("point", position)
 
 func moveabout(delta: float) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -65,6 +66,6 @@ func moveabout(delta: float) -> void:
 
 func physics(delta: float) -> void:
 	if underwater():
-		velocity.y *= 2 ** (delta * -7)
+		velocity *= 2 ** (delta * -7)
 	if not is_on_floor():
 		velocity.y -= gravity * delta

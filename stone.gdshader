@@ -1,6 +1,5 @@
 shader_type spatial;
 const float seed = 1000.;
-render_mode unshaded;
 
 const int chunksize = 4;
 varying vec3 normal;
@@ -31,5 +30,4 @@ void fragment() {
 	point[closeaxis] = round(point[closeaxis]);
 	point = floor(point * 64.) / 64.;
 	ALBEDO = vec3(0.9 + random(point * 0.01) * 0.1);
-	ALBEDO *= 0.75 + dot(normal, normalize(vec3(4, 6, 3))) * 0.25;
 }
